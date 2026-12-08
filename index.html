@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#174c35"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="description" content="Shetkari Mitra helps farmers compare mandi earnings after transport and selling costs.">
+  <title>Shetkari Mitra · Farmer Friend</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><a href="#" class="brand" aria-label="Shetkari Mitra home"><span class="brand-icon">🌱</span><span><strong id="brandName">Shetkari Mitra</strong><small id="brandTagline">Your farming companion</small></span></a><div class="header-tools"><span class="demo-label" id="demoLabel">DEMO DATA · NOT LIVE</span><label class="language-wrap"><span class="visually-hidden">Language</span><select id="language" aria-label="Language"><option value="en" selected>English</option><option value="mr">मराठी</option><option value="hi">हिंदी</option></select></label></div></header>
+<main>
+  <div id="offlineNotice" class="offline-notice" hidden>📴 Offline · saved sample data</div>
+  <section id="screen-setup" class="screen active" aria-labelledby="pageTitle">
+    <div class="welcome"><div><p class="eyebrow" id="welcomeEyebrow">Hello, farmer friend 👋</p><h1 id="pageTitle">Where can you sell today<br>and take home more?</h1><p class="intro" id="pageIntro">Compare the price after travel and selling costs.</p></div></div>
+    <div class="form-section"><div class="section-title"><span class="step-number">1</span><h2 id="cropTitle">Choose your crop</h2></div><label class="crop-search-label" for="cropSearch"><span aria-hidden="true">⌕</span><input id="cropSearch" type="search" autocomplete="off" placeholder="Search crops" aria-label="Search crops"></label><div id="cropGrid" class="crop-grid" role="group" aria-label="Choose crop"></div></div>
+    <div class="form-section quantity-section"><div class="section-title"><span class="step-number">2</span><h2 id="quantityTitle">How much produce?</h2></div><div class="quantity-control"><button id="minusQty" class="round-control" type="button" aria-label="Decrease quantity">−</button><div class="quantity-value"><strong id="quantityDisplay">25</strong><span id="quintalUnit">quintals</span></div><button id="plusQty" class="round-control" type="button" aria-label="Increase quantity">+</button></div><input id="quantityRange" type="range" min="1" max="200" value="25" aria-label="Quantity in quintals"><div class="presets" id="quantityPresets"></div></div>
+    <div class="form-section"><div class="section-title"><span class="step-number">3</span><h2 id="locationTitle">Your location</h2></div><button id="geoButton" class="location-button" type="button"><span class="location-icon">◎</span><span id="geoText">Use my location</span><span class="chevron">›</span></button><div class="location-or" id="locationOr">Or choose a district</div><select id="districtSelect" class="district-select" aria-label="Choose district"></select></div>
+    <div class="form-section"><div class="section-title"><span class="step-number">4</span><h2 id="transportTitle">How will you transport it?</h2></div><div class="vehicle-options" id="vehicleOptions" role="group" aria-label="Choose transport"></div></div>
+    <div class="bottom-action"><button id="compareButton" class="primary-button" type="button"><span id="compareButtonText">Compare nearby mandis</span><span aria-hidden="true">→</span></button><small id="dataHint">Prices are examples. Confirm with the mandi before travelling.</small></div>
+  </section>
+  <section id="screen-results" class="screen" aria-labelledby="resultsTitle" hidden>
+    <button class="back-button" type="button" data-back="setup"><span>←</span><span id="backSetupText">माहिती बदला</span></button>
+    <div class="results-intro"><p class="eyebrow" id="resultsEyebrow">तुमच्या मालासाठी बाजार</p><h1 id="resultsTitle">आज विक्रीसाठी उत्तम ठिकाण</h1><p id="resultsSummary"></p></div>
+    <div class="winner-callout"><span class="winner-star">★</span><div><small id="bestLabel">तुमच्यासाठी उत्तम</small><strong id="bestSummary"></strong></div><span class="winner-arrow">↓</span></div>
+    <div id="mandiList" class="mandi-list"></div>
+    <div class="results-footnote" id="resultsFootnote">सर्व भाव आणि खर्च उदाहरणासाठी आहेत. प्रत्यक्ष भाव व खर्च वेगळे असू शकतात.</div>
+    <div class="bottom-action"><button id="editSearchButton" class="secondary-button" type="button"><span id="editSearchText">← दुसरी तुलना करा</span></button></div>
+  </section>
+  <section id="screen-breakdown" class="screen" aria-labelledby="breakdownTitle" hidden>
+    <button class="back-button" type="button" data-back="results"><span>←</span><span id="backResultsText">बाजारांच्या यादीत जा</span></button>
+    <div class="breakdown-heading"><p class="eyebrow" id="breakdownEyebrow">खर्चाचा हिशोब</p><h1 id="breakdownTitle">तुमच्या हातात किती?</h1><p id="breakdownMandi"></p></div>
+    <div id="whyBox" class="why-box"></div>
+    <div class="waterfall" id="costBreakdown"></div>
+    <div class="net-total"><div><small id="netLabel">अंदाजे हातात</small><span id="netPerQ"></span></div><strong id="netAmount"></strong></div>
+    <p class="editable-note" id="editableNote">खर्चाची रक्कम बदलण्यासाठी रकमेवर टॅप करा. बदल लगेच दिसतील.</p>
+    <div class="bottom-action"><button id="backToResults" class="primary-button" type="button"><span id="backToResultsText">बाजारांची तुलना पाहा</span><span aria-hidden="true">→</span></button></div>
+  </section>
+</main>
+<footer><span>🌱 <b id="footerBrand">Shetkari Mitra</b></span><span id="footerNote">A companion for your farm and your choices</span><button id="voiceButton" class="voice-button" type="button" aria-label="Read recommendation aloud">🔊 <span id="voiceLabel">Listen</span></button></footer>
+<script src="core.js" defer></script><script src="app.js" defer></script>
+</body></html>
